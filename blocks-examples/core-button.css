@@ -1,0 +1,31 @@
+/*
+ * core/button — example custom CSS
+ *
+ * Copied to wp-content/uploads/custom-css/blocks/core-button.css on
+ * plugin activation. Edit that copy (not this one) to change how
+ * buttons render on your site.
+ *
+ * Demonstrates a swap-on-hover effect: the button starts dark with
+ * light text, and on hover swaps to light with dark text. The
+ * `transition` on the base rule makes both the hover-on and hover-off
+ * animate smoothly.
+ *
+ * !important on the hover declarations defeats higher-specificity
+ * theme rules that may target buttons. Drop it if your theme is
+ * happy without it.
+ */
+
+.wp-block-button .wp-block-button__link {
+	background-color: #2c2c2c;
+	color:            #ffffff;
+	border:           0;
+	padding:          0.75rem 1.5rem;
+	transition:
+		background-color 200ms ease,
+		color 200ms ease;
+}
+
+.wp-block-button .wp-block-button__link:hover {
+	background-color: #ffffff !important;
+	color:            #2c2c2c !important;
+}
