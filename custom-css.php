@@ -196,6 +196,17 @@ add_filter(
 		// `core/button` → `core-button` — see the helper for the why.
 		$filename = custom_css_block_name_to_filename( $block_name );
 
+		// Defense in depth: only allow the characters WordPress itself
+		// permits in a block name (`[a-z0-9_-]`, plus our slash→dash swap).
+		// `render_block` is a public filter that other code can invoke with
+		// arbitrary `$block` arrays, so we don't rely solely on the core
+		// block parser to keep traversal sequences (`../`, null bytes, etc.)
+		// out of the path below. Strip anything else; bail if nothing's left.
+		$filename = preg_replace( '/[^a-z0-9_-]/', '', $filename );
+		if ( $filename === '' ) {
+			return $block_content;
+		}
+
 		// Build the full filesystem path. If the file doesn't exist,
 		// the user simply hasn't authored CSS for this block — bail.
 		$path = custom_css_upload_dir() . 'blocks/' . $filename . '.css';
